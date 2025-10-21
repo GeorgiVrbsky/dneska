@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #target{
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(circle, #ff4444 0%, #aa0000 80%);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.1s;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="score">SKORE</div>
+    <div id="target"></div>
+</body>
+<script>
+    const TARGET = document.getElementById('target');
+    const SCORE_SCREEN = document.getElementById('score');
+    let score = 0;
+
+    function moveTarget(){
+
+        const x = Math.random() * (window.innerWidth - 60);
+        const y = Math.random() * (window.innerHeight - 60);
+
+        TARGET.style.left = `${x}px`;
+        TARGET.style.top = `${y}px`;
+    }
+
+    TARGET.addEventListener('click', () =>{
+
+        score++;
+        SCORE_SCREEN.textContent = `Skore : ${score}`;
+        moveTarget();
+    });
+
+
+    setInterval(moveTarget, 1500);
+
+    moveTarget();
+
+
+</script>
+</html>
